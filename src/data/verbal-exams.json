@@ -2,7 +2,7 @@
   "collection": "verbal",
   "questionsPerForm": 13,
   "generated": "2026-11-23",
-  "totalQuestions": 4031,
+  "totalQuestions": 4027,
   "items": [
     {
       "id": "v-1",
@@ -2639,7 +2639,7 @@
       "title": "الرواية",
       "url": "https://docs.google.com/forms/d/e/1FAIpQLSdLnwAOEyrKgsBjacLyDpVgFqUaki8rcVPriKXUqYN9egmdVQ/viewform",
       "shortUrl": "https://forms.gle/tjxvgaHfiPdNC15f9",
-      "questions": 14
+      "questions": 10
     },
     {
       "id": "v-294",

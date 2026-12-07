@@ -71,6 +71,14 @@ export const ExamIcon = (p) => (
 export const RepeatIcon = (p) => (
   <svg viewBox="0 0 24 24" {...base} {...p}><path d="m17 2.5 3.5 3.5L17 9.5" /><path d="M3.5 11.5V10a4 4 0 0 1 4-4h13" /><path d="m7 21.5-3.5-3.5L7 14.5" /><path d="M20.5 12.5V14a4 4 0 0 1-4 4h-13" /></svg>
 )
+// Four-point sparkle with a small one beside it: «الجديد».
+export const SparkIcon = (p) => (
+  <svg viewBox="0 0 24 24" {...base} {...p}><path d="M12 3.5l1.9 5.1 5.1 1.9-5.1 1.9L12 17.5l-1.9-5.1-5.1-1.9 5.1-1.9z" /><path d="M18.5 15.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z" /></svg>
+)
+// Circle with an exclamation mark: an answer that still needs confirming.
+export const AlertIcon = (p) => (
+  <svg viewBox="0 0 24 24" {...base} {...p}><circle cx="12" cy="12" r="9" /><path d="M12 7.5v5.5" /><path d="M12 16.5h.01" /></svg>
+)
 export const QuestionsIcon = (p) => (
   <svg viewBox="0 0 24 24" {...base} {...p}><circle cx="12" cy="12" r="9" /><path d="M9.6 9.3a2.5 2.5 0 0 1 4.85.85c0 1.7-2.45 2.2-2.45 3.6" /><path d="M12 17h.01" /></svg>
 )

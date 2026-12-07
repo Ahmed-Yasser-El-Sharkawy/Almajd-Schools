@@ -1,5 +1,5 @@
 import { useState } from "react"
-import { StarIcon, CopyIcon, CheckIcon, ArrowIcon, TagIcon, LockIcon, QuestionsIcon, RepeatIcon, ClockIcon } from "./icons.jsx"
+import { StarIcon, CopyIcon, CheckIcon, ArrowIcon, TagIcon, LockIcon, QuestionsIcon, RepeatIcon, ClockIcon, AlertIcon } from "./icons.jsx"
 import { getTheme } from "../lib/collectionTheme.jsx"
 import { countNoun, formatDuration, QUESTIONS } from "../lib/arabic.js"
 
@@ -42,6 +42,20 @@ export default function ExamCard({ exam, badge, priorityLabel, locked, isFavorit
             <span className="inline-flex items-center gap-1 rounded-lg bg-majd-gold-pale px-2 py-1 text-xs font-bold text-gold-900 ring-1 ring-inset ring-majd-gold/70">
               <RepeatIcon className="h-3.5 w-3.5" />
               {priorityLabel}
+            </span>
+          )}
+          {/* A new batch's own marks: an answer still to be confirmed in the
+              exam hall, and a section still being collected. */}
+          {exam.verify > 0 && (
+            <span className="inline-flex items-center gap-1 rounded-lg bg-majd-gold-pale px-2 py-1 text-xs font-bold text-gold-900 ring-1 ring-inset ring-majd-gold/70">
+              <AlertIcon className="h-3.5 w-3.5" />
+              {exam.verify === 1 ? "إجابة تحتاج تأكيدًا" : `${exam.verify} إجابات تحتاج تأكيدًا`}
+            </span>
+          )}
+          {exam.pending && (
+            <span className="inline-flex items-center gap-1 rounded-lg bg-navy-50 px-2 py-1 text-xs font-semibold text-navy-600">
+              <ClockIcon className="h-3.5 w-3.5" />
+              جارٍ تجميعه
             </span>
           )}
           {isOpened && (
@@ -87,6 +101,11 @@ export default function ExamCard({ exam, badge, priorityLabel, locked, isFavorit
         )}
       </div>
 
+      {exam.fileOnly ? (
+        <div className="mt-4 flex items-center justify-center rounded-xl border border-dashed border-majd-gold/50 px-4 py-2.5 text-sm font-bold text-navy-600">
+          في الملف فقط — لا أسئلة له بعد
+        </div>
+      ) : (
       <div className="mt-4 flex items-center gap-2">
         <a
           href={exam.url}
@@ -107,6 +126,7 @@ export default function ExamCard({ exam, badge, priorityLabel, locked, isFavorit
           {copied ? <CheckIcon className="h-5 w-5 text-emerald-600" /> : <CopyIcon className="h-5 w-5" />}
         </button>
       </div>
+      )}
       <span aria-live="polite" className="sr-only">{copied ? "تم نسخ الرابط" : ""}</span>
     </article>
   )

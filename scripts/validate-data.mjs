@@ -160,9 +160,66 @@ for (const sl of SHORTLISTS) {
   }
 }
 
+// ---- الدفعات الجديدة («الأكثر تكرارًا الجديد») -------------------------------
+// Each batch keeps the numbering of its own Word file, so it is checked on its
+// own: student links only, every form link unique across the whole site, and a
+// section with no form yet marked fileOnly rather than given a broken link.
+const NEW_BATCHES = [{ name: "الأقسام الجديدة — أقسام اللفظي", file: "src/data/verbal-new.json" }]
+const batchNotes = []
+
+for (const nb of NEW_BATCHES) {
+  const data = load(nb.file)
+  const problems = []
+  const batches = Array.isArray(data.batches) ? data.batches : []
+  if (!batches.length) problems.push("المصفوفة batches مفقودة أو فارغة")
+  const leaked = JSON.stringify(data).match(/"(password|كلمة المرور|code|pin)"\s*:/i)
+  if (leaked) problems.push(`كلمة المرور مسرَّبة في ملف البيانات (${leaked[1]}) — يجب حذفها`)
+  const editLink = JSON.stringify(data).match(/https:\/\/docs\.google\.com\/forms\/d\/(?!e\/)[^"\s]+/)
+  if (editLink) problems.push(`رابط تعديل في ملف البيانات — يجب حذفه: ${editLink[0]}`)
+
+  for (const b of batches) {
+    const where = `الدفعة ${b.id ?? "?"}`
+    if (!/^[a-z0-9-]+$/.test(b.id ?? "")) problems.push(`${where}: المعرّف id غير صالح`)
+    for (const field of ["label", "title"]) if (!String(b[field] ?? "").trim()) problems.push(`${where}: الحقل ${field} مفقود`)
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(b.updated ?? "")) problems.push(`${where}: الحقل updated يجب أن يكون تاريخًا بصيغة YYYY-MM-DD`)
+    const items = Array.isArray(b.items) ? b.items : []
+    const ids = new Set()
+    const numbers = new Set()
+    let forms = 0
+    for (const item of items) {
+      if (ids.has(item.id)) problems.push(`${where}: معرّف مكرر ${item.id}`)
+      ids.add(item.id)
+      if (!Number.isInteger(item.number) || item.number < 1) problems.push(`${where}: رقم غير صالح في ${item.id}`)
+      else if (numbers.has(item.number)) problems.push(`${where}: الرقم ${item.number} مكرر`)
+      numbers.add(item.number)
+      if (!String(item.title ?? "").trim()) problems.push(`${where}: عنوان مفقود في ${item.id}`)
+      if (item.fileOnly) {
+        if (item.url || item.shortUrl) problems.push(`${where}: ${item.id} معلَّم fileOnly ومعه رابط`)
+        continue
+      }
+      forms += 1
+      if (!item.url || !LONG_URL.test(item.url)) problems.push(`${where}: رابط غير صالح في ${item.id}`)
+      if (!item.shortUrl || !SHORT_URL.test(item.shortUrl)) problems.push(`${where}: رابط مختصر غير صالح في ${item.id}`)
+      if (!(Number.isInteger(item.questions) && item.questions > 0)) problems.push(`${where}: عدد أسئلة غير صالح في ${item.id}`)
+      for (const u of [item.url, item.shortUrl].filter(Boolean)) {
+        if (allUrls.has(u) && allUrls.get(u) !== item.id) problems.push(`${where}: رابط مكرر مع ${allUrls.get(u)}: ${u}`)
+        allUrls.set(u, item.id)
+      }
+    }
+    batchNotes.push(`${nb.name} — ${b.title ?? b.id}: ${forms} نموذجًا من ${items.length} قسمًا (تحديث ${b.updated ?? "—"}).`)
+  }
+
+  if (problems.length) {
+    failures += problems.length
+    console.error(`\n✗ ${nb.name}`)
+    for (const p of problems) console.error(`   - ${p}`)
+  }
+}
+
 console.log("\nتقرير التحقق من البيانات\n")
 console.table(report)
 for (const note of shortlistNotes) console.log(note)
+for (const note of batchNotes) console.log(note)
 const total = report.reduce((s, r) => s + r["السجلات"], 0)
 console.log(`الإجمالي: ${total} سجلًا، ${allUrls.size} رابطًا فريدًا.`)
 

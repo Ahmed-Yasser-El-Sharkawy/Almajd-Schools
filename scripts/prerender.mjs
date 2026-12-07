@@ -73,7 +73,12 @@ function lastModified(...files) {
 }
 // A collection's content is its forms plus, where it has one, its
 // "الأكثر تكرارًا" shortlist: revising the shortlist alone changes the page.
-const dataFiles = (c) => [`src/data/${c.key}-exams.json`, ...(c.priority ? [`src/data/${c.key}-priority.json`] : [])]
+// The new batches («الأكثر تكرارًا الجديد») are part of a collection's page too.
+const dataFiles = (c) => [
+  `src/data/${c.key}-exams.json`,
+  ...(c.priority ? [`src/data/${c.key}-priority.json`] : []),
+  ...(c.batches?.length ? [`src/data/${c.key}-new.json`] : []),
+]
 const MODIFIED = Object.fromEntries(COLLECTIONS.map((c) => [c.key, lastModified(...dataFiles(c))]))
 const SITE_MODIFIED = Object.values(MODIFIED).sort().at(-1)
 
@@ -269,6 +274,15 @@ function collectionPage(c) {
         <ol>
         ${c.items.map(item).join('\n        ')}
         </ol>
+        ${(c.batches ?? [])
+          .map((b) => {
+            const forms = b.items.filter((x) => x.url)
+            return `<h2>${esc(b.title)} — ${esc(b.label)} (${forms.length})</h2>
+        <ol>
+        ${forms.map(item).join('\n        ')}
+        </ol>`
+          })
+          .join('\n        ')}
         <h2>مجموعات أخرى</h2>
         <ul>
         ${collectionLinks(c.key)}

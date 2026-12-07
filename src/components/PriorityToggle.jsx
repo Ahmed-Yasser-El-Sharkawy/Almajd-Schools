@@ -37,7 +37,7 @@ export default function PriorityToggle({ shortlist, count, checked, onChange }) 
       aria-labelledby="priority-toggle-title"
       aria-describedby="priority-toggle-desc"
       onClick={() => onChange(!checked)}
-      className={`majd-tile mt-4 flex w-full items-center gap-3 p-4 text-start transition-colors duration-200 focus-ring motion-reduce:transition-none sm:p-5 ${
+      className={`majd-tile flex w-full items-center gap-3 p-4 text-start transition-colors duration-200 focus-ring motion-reduce:transition-none sm:p-5 ${
         checked
           ? "border-majd-gold bg-majd-cream"
           : "bg-gradient-to-l from-majd-cream/70 via-white to-white hover:border-majd-gold/70"

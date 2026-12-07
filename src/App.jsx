@@ -8,12 +8,14 @@ import EmptyState from "./components/EmptyState.jsx"
 import RecentStrip from "./components/RecentStrip.jsx"
 import AccessNotice from "./components/AccessNotice.jsx"
 import PriorityToggle from "./components/PriorityToggle.jsx"
+import BatchToggle from "./components/BatchToggle.jsx"
+import BatchNotice from "./components/BatchNotice.jsx"
 import ShareButton from "./components/ShareButton.jsx"
 import Faq from "./components/Faq.jsx"
 import Footer from "./components/Footer.jsx"
 import { Diamond, SectionHeading } from "./components/Ornaments.jsx"
 import { Rosette } from "./components/HeroArt.jsx"
-import { ALL_EXAMS, buildRanges, countByCollection, getCollection, isUsable, selectExams } from "./lib/exams.js"
+import { ALL_EXAMS, COLLECTIONS, buildRanges, countByCollection, getCollection, isShown, isUsable, selectExams } from "./lib/exams.js"
 import { countNoun, EXAMS, tokenize } from "./lib/arabic.js"
 import { loadFavorites, saveFavorites, loadOpened, pushOpened, clearOpened } from "./lib/storage.js"
 import { readState, writeState, isHome, DEFAULT_STATE } from "./lib/urlState.js"
@@ -26,7 +28,10 @@ const PAGE_SIZE = 48
 // silently swallowed.
 const USABLE = ALL_EXAMS.filter(isUsable)
 const UNUSABLE_COUNT = ALL_EXAMS.length - USABLE.length
-const BY_ID = new Map(USABLE.map((x) => [x.id, x]))
+// New batches are not in USABLE (their numbers are their own), but a form
+// opened from one still belongs in «فتحتها مؤخرًا».
+const BATCH_ITEMS = COLLECTIONS.flatMap((c) => (c.batches ?? []).flatMap((b) => b.items))
+const BY_ID = new Map([...USABLE, ...BATCH_ITEMS.filter(isUsable)].map((x) => [x.id, x]))
 const COUNTS = countByCollection(USABLE)
 
 export default function App() {
@@ -48,27 +53,32 @@ export default function App() {
     document.title = meta.title
     document.querySelector('link[rel="canonical"]')?.setAttribute("href", meta.url)
   }, [state.tab])
-  useEffect(() => { setVisible(PAGE_SIZE) }, [state.tab, state.q, state.range, state.fav, state.priority, state.status, state.sort])
+  useEffect(() => { setVisible(PAGE_SIZE) }, [state.tab, state.q, state.range, state.fav, state.priority, state.batch, state.status, state.sort])
 
   const collection = getCollection(state.tab)
   const openedSet = useMemo(() => new Set(opened), [opened])
   const tokens = useMemo(() => tokenize(state.q), [state.q])
 
-  const pool = useMemo(
+  const listPool = useMemo(
     () => USABLE.filter((x) => x.collection === collection.key),
     [collection.key],
   )
-  const ranges = useMemo(() => buildRanges(pool), [pool])
+
+  // A new batch on its switch replaces the list: its own cards, its own
+  // numbering, and no number ranges (they belong to the list).
+  const batch = (collection.batches ?? []).find((b) => b.id === state.batch) ?? null
+  const pool = useMemo(() => (batch ? batch.items.filter(isShown) : listPool), [batch, listPool])
+  const ranges = useMemo(() => (batch ? [] : buildRanges(listPool)), [batch, listPool])
 
   // The shortlist switch quotes the sections a student can actually open, so
   // it is counted from the same pool the grid renders. A collection without a
   // shortlist never shows the switch and never applies the filter.
-  const priorityCount = useMemo(() => pool.filter((x) => x.priority).length, [pool])
-  const priorityOn = state.priority && priorityCount > 0
+  const priorityCount = useMemo(() => listPool.filter((x) => x.priority).length, [listPool])
+  const priorityOn = !batch && state.priority && priorityCount > 0
 
   const results = useMemo(
-    () => selectExams(pool, { ...state, priority: priorityOn, tokens, favorites, opened: openedSet }),
-    [pool, state, priorityOn, tokens, favorites, openedSet],
+    () => selectExams(pool, { ...state, range: batch ? "" : state.range, priority: priorityOn, tokens, favorites, opened: openedSet }),
+    [pool, batch, state, priorityOn, tokens, favorites, openedSet],
   )
 
   const recent = useMemo(
@@ -77,8 +87,8 @@ export default function App() {
   )
 
   const activeFilterCount =
-    (state.range ? 1 : 0) + (state.fav ? 1 : 0) + (state.status !== "all" ? 1 : 0) + (state.sort !== DEFAULT_STATE.sort ? 1 : 0)
-  const hasAnyFilter = activeFilterCount > 0 || priorityOn || Boolean(state.q.trim())
+    (state.range && !batch ? 1 : 0) + (state.fav ? 1 : 0) + (state.status !== "all" ? 1 : 0) + (state.sort !== DEFAULT_STATE.sort ? 1 : 0)
+  const hasAnyFilter = activeFilterCount > 0 || priorityOn || Boolean(batch) || Boolean(state.q.trim())
 
   const toggleFavorite = useCallback((id) => {
     setFavorites((prev) => {
@@ -100,7 +110,7 @@ export default function App() {
   // collection it was chosen in, and a 251-300 range would silently empty a
   // 20-item collection whose range filter is hidden. The shortlist switch
   // goes with it for the same reason.
-  const switchCollection = useCallback((tab) => patch({ tab, range: "", priority: false }), [patch])
+  const switchCollection = useCallback((tab) => patch({ tab, range: "", priority: false, batch: "" }), [patch])
   const pickCollection = useCallback((tab) => {
     switchCollection(tab)
     document.getElementById("exams")?.scrollIntoView({ block: "start" })
@@ -144,14 +154,31 @@ export default function App() {
           <CollectionTabs active={state.tab} onChange={switchCollection} />
           <p className="mt-3 text-sm leading-relaxed text-navy-600">{collection.description}</p>
 
-          {priorityCount > 0 && (
-            <PriorityToggle
-              shortlist={collection.priority}
-              count={priorityCount}
-              checked={priorityOn}
-              onChange={(priority) => patch({ priority })}
-            />
+          {(priorityCount > 0 || collection.batches?.length > 0) && (
+            <div className="mt-4 grid gap-3 lg:grid-cols-2">
+              {priorityCount > 0 && (
+                <PriorityToggle
+                  shortlist={collection.priority}
+                  count={priorityCount}
+                  checked={priorityOn}
+                  onChange={(priority) => patch({ priority, batch: "" })}
+                />
+              )}
+              {/* Beside the shortlist's switch and styled like it; the two
+                  exclude each other. */}
+              {collection.batches?.map((b) => (
+                <BatchToggle
+                  key={b.id}
+                  batch={b}
+                  count={b.items.filter(isUsable).length}
+                  checked={batch?.id === b.id}
+                  onChange={(on) => patch({ batch: on ? b.id : "", priority: false })}
+                />
+              ))}
+            </div>
           )}
+
+          {batch && <BatchNotice batch={batch} />}
 
           {collection.requiresPassword && <AccessNotice />}
 
@@ -193,7 +220,7 @@ export default function App() {
                         <li key={exam.id} className="h-full animate-fade-up motion-reduce:animate-none">
                           <ExamCard
                             exam={exam}
-                            badge={collection.short}
+                            badge={batch ? batch.short : collection.short}
                             priorityLabel={collection.priority?.label}
                             locked={collection.requiresPassword}
                             isFavorite={favorites.has(exam.id)}

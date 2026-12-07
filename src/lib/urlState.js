@@ -16,6 +16,9 @@ const DEFAULTS = {
   // "الأكثر تكرارًا فقط": ?top=1. Only meaningful in a collection that has a
   // shortlist; everywhere else it is dropped on read.
   priority: false,
+  // A new batch shown in place of the list: ?new=<batch id>. Only meaningful
+  // in a collection that has that batch; everywhere else it is dropped on read.
+  batch: "",
   status: "all",
   sort: "number-asc",
 }
@@ -44,6 +47,7 @@ export function readState() {
     range: /^\d+-\d+$/.test(p.get("range") ?? "") ? p.get("range") : DEFAULTS.range,
     fav: p.get("fav") === "1",
     priority: p.get("top") === "1" && Boolean(getCollection(activeTab).priority),
+    batch: (getCollection(activeTab).batches ?? []).some((b) => b.id === p.get("new")) ? p.get("new") : DEFAULTS.batch,
     status: ["all", "opened", "unopened"].includes(status) ? status : DEFAULTS.status,
     sort: ["number-asc", "number-desc", "title-asc"].includes(sort) ? sort : DEFAULTS.sort,
   }
@@ -62,6 +66,7 @@ export function writeState(state) {
   if (state.range) p.set("range", state.range)
   if (state.fav) p.set("fav", "1")
   if (state.priority) p.set("top", "1")
+  if (state.batch) p.set("new", state.batch)
   if (state.status !== DEFAULTS.status) p.set("status", state.status)
   if (state.sort !== DEFAULTS.sort) p.set("sort", state.sort)
   const qs = p.toString()

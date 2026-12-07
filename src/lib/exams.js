@@ -7,6 +7,7 @@ import quantReleasesRaw from "../data/quant-releases-exams.json"
 import quantSectionsRaw from "../data/quant-sections-exams.json"
 import comprehensiveRaw from "../data/comprehensive-exams.json"
 import verbalPriorityRaw from "../data/verbal-priority.json"
+import verbalNewRaw from "../data/verbal-new.json"
 import { buildSearchKey, countNoun, formatDuration, QUESTIONS, MODELS, SECTIONS, EXAMS } from "./arabic.js"
 
 /**
@@ -19,6 +20,10 @@ import { buildSearchKey, countNoun, formatDuration, QUESTIONS, MODELS, SECTIONS,
  * @property {number} [questions]  question count, when it varies per form
  * @property {number} [minutes]    time allowed, for a full mock exam
  * @property {boolean} [priority]  on the "الأكثر تكرارًا" shortlist of its collection
+ * @property {string} [batch]      id of the new batch it belongs to (its own numbering, never in `items`)
+ * @property {number} [verify]     questions whose answer «تحتاج تأكيدًا في اللجنة»
+ * @property {boolean} [pending]   «جارٍ تجميعه»: the section is still being collected
+ * @property {boolean} [fileOnly]  kept for its number only: in the Word file, no form yet
  * @property {string} url          canonical form URL (never rewritten)
  * @property {string|null} shortUrl
  * @property {string} searchKey    pre-folded text used by the search
@@ -52,6 +57,33 @@ function shortlistMeta(items, shortlist) {
 
 const verbal = prepare(verbalRaw, verbalPriorityRaw)
 const verbalPriority = shortlistMeta(verbal, verbalPriorityRaw)
+
+// New batches («الأكثر تكرارًا الجديد ٦ ديسمبر»): sections published apart from
+// the numbered list, each batch keeping the numbering of its own Word file
+// (1…N). They never join `items` — their numbers would collide with the
+// collection's — and have a switch of their own next to the shortlist's
+// (BatchToggle), which shows the batch in place of the list.
+function prepareBatches(raw) {
+  return (raw?.batches ?? []).map((b) => ({
+    id: b.id,
+    label: b.label,
+    short: b.short || b.label,
+    title: b.title,
+    tag: b.tag ?? null,
+    blurb: b.blurb ?? null,
+    note: b.note ?? null,
+    updated: b.updated ?? null,
+    items: b.items.map((item) => ({
+      ...item,
+      collection: raw.collection,
+      batch: b.id,
+      shortUrl: item.shortUrl ?? null,
+      url: item.url ?? "",
+      searchKey: buildSearchKey(item),
+    })),
+  }))
+}
+const verbalBatches = prepareBatches(verbalNewRaw)
 const general = prepare(generalRaw)
 const quantFoundation = prepare(quantFoundationRaw)
 const quantReleases = prepare(quantReleasesRaw)
@@ -87,6 +119,7 @@ export const COLLECTIONS = [
     }.`,
     items: verbal,
     priority: verbalPriority,
+    batches: verbalBatches,
     questionsPerForm: verbalRaw.questionsPerForm ?? null,
     requiresPassword: false,
   },
@@ -190,6 +223,9 @@ export function countByCollection(items) {
   for (const x of items) counts.set(x.collection, (counts.get(x.collection) ?? 0) + 1)
   return counts
 }
+
+/** A batch section a student can open, or one kept for its number only. */
+export const isShown = (exam) => isUsable(exam) || Boolean(exam.fileOnly && exam.title)
 
 /** Buckets of 50 by exam number, used as the "نطاق الأرقام" filter. */
 export function buildRanges(items, size = 50) {
