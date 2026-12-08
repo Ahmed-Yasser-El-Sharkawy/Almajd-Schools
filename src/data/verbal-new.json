@@ -1,6 +1,6 @@
 {
   "collection": "verbal",
-  "note": "دفعات أقسام جديدة لأقسام اللفظي، لكل دفعة مفتاح بجانب «الأكثر تكرارًا» يعرضها مكان القائمة بترقيم ملفها. روابط الطالب فقط (بلا روابط تعديل وبلا كلمة المرور). يُولَّد من «_أدوات/الأقسام الجديدة 6 ديسمبر/gen_majd_new.py».",
+  "note": "دفعات أقسام جديدة لأقسام اللفظي، لكل دفعة مفتاح بجانب «الأكثر تكرارًا» يعرضها مكان القائمة بترقيم ملفها. روابط الطالب فقط (بلا روابط تعديل وبلا كلمة المرور). يُولَّد من «_أدوات/الأقسام الجديدة 6 ديسمبر/gen_majd_new_v2.py».",
   "batches": [
     {
       "id": "6dec",
@@ -8,216 +8,263 @@
       "short": "الجديد ٦ ديسمبر",
       "title": "الأقسام الجديدة بتاريخ ٦ ديسمبر",
       "tag": "الجديد في الأكثر تكرارًا",
-      "updated": "2026-12-07",
-      "blurb": "أقسام التغييرات التي جُمعت من اختبارات ٦ ديسمبر، بنفس ترقيم ملفها، ولكل قسم نموذج اختبار مستقل.",
-      "note": "الأقسام من ١٩ إلى ٢٤ ما زال تجميعها جاريًا بشكل أدق. السؤال الذي ليس له إجابة مؤكدة يظهر في النموذج بدون درجة، والقسم ٢٢ في الملف فقط لأنه لا أسئلة له بعد.",
+      "updated": "2026-12-08",
+      "blurb": "أقسام التغييرات التي جُمعت من اختبارات ٦ ديسمبر (الإصدار الثاني)، بنفس ترقيم ملفها، ولكل قسم نموذج اختبار مستقل.",
+      "note": "الأقسام من ٢٩ إلى ٣١ من الإصدار الأول وما زال تجميعها جاريًا بشكل أدق. السؤال الذي ليس له إجابة مؤكدة يظهر في النموذج بدون درجة، والقسم ٣٠ في الملف فقط لأنه لا أسئلة له بعد.",
       "items": [
         {
           "id": "vn6dec-1",
           "number": 1,
-          "title": "التركيز على الأولويات",
-          "url": "https://docs.google.com/forms/d/e/1FAIpQLSd3W27UxZyGzDkcMiJd6o5UakZ34IRVcG8CjZlczDZUAhFeDg/viewform",
-          "shortUrl": "https://forms.gle/PvjjCzscJR2Tq2YH8",
-          "questions": 7,
-          "verify": 1
+          "title": "القهوة",
+          "url": "https://docs.google.com/forms/d/e/1FAIpQLSdEPMHgzslAZYihLZCBBhwoJ1qsU6_o_RURC0MyRDy4GSx0fg/viewform",
+          "shortUrl": "https://forms.gle/fvwWBQx4ED5pk8ANA",
+          "questions": 11
         },
         {
           "id": "vn6dec-2",
           "number": 2,
-          "title": "السراب",
-          "url": "https://docs.google.com/forms/d/e/1FAIpQLSdG1hU4O0LDRZXOjIN49T7QHaELHVpbaEJg18NboV1xUXqOGA/viewform",
-          "shortUrl": "https://forms.gle/xk9a19XYEsASvXAc6",
-          "questions": 5
+          "title": "ترتيب الأولويات",
+          "url": "https://docs.google.com/forms/d/e/1FAIpQLScvMYEhh00tx2shUlMjIRH8MwuaYhs7VpgqIyVynm49dK5CpQ/viewform",
+          "shortUrl": "https://forms.gle/3DaXhdz9RYyPKLfy5",
+          "questions": 11
         },
         {
           "id": "vn6dec-3",
           "number": 3,
-          "title": "مرض الباركينسون",
-          "url": "https://docs.google.com/forms/d/e/1FAIpQLSeij1LAcDEmfSNNaVunBw91b5rcJN3y2Fhym_9owcvvojs__g/viewform",
-          "shortUrl": "https://forms.gle/w9zfLazjfqJwCATC9",
-          "questions": 5
+          "title": "الحِلم",
+          "url": "https://docs.google.com/forms/d/e/1FAIpQLSfMFIDdlss6pGRwFs9B4-fVuTR9SwReiIsbEEkxxfmdPJHosw/viewform",
+          "shortUrl": "https://forms.gle/9HTZPDk48uNRczFCA",
+          "questions": 12
         },
         {
           "id": "vn6dec-4",
           "number": 4,
-          "title": "الغلاف الجوي",
-          "url": "https://docs.google.com/forms/d/e/1FAIpQLScM78aRX9OWx7h91vsEjlvXH0NM4oXdiRHEoYnvdDP_9MkHGw/viewform",
-          "shortUrl": "https://forms.gle/sVvFUFuDueduKy6y9",
-          "questions": 9,
+          "title": "الأندلس",
+          "url": "https://docs.google.com/forms/d/e/1FAIpQLSey5BxP9OITQndBUCKuAkLjVOWzGXtKqRZLZDffaBPrmgCYpw/viewform",
+          "shortUrl": "https://forms.gle/9Y8Tfzs9asRoDNbh9",
+          "questions": 11,
           "verify": 1
         },
         {
           "id": "vn6dec-5",
           "number": 5,
-          "title": "جبل طويق",
-          "url": "https://docs.google.com/forms/d/e/1FAIpQLSdYkhiZS5OA8JUtz_BbUt4qA2uJAmZ8v8Kt_52WFwxcY57dtg/viewform",
-          "shortUrl": "https://forms.gle/VoW229kKzkGiASsq6",
-          "questions": 7,
-          "verify": 1
+          "title": "مرض الباركينسون",
+          "url": "https://docs.google.com/forms/d/e/1FAIpQLSfYpBlRiBGi-w1KmR0r64X5mZ15Fz93baoFD-29ic2iVTtFzQ/viewform",
+          "shortUrl": "https://forms.gle/ufanRoPXuA3P5RUD8",
+          "questions": 11
         },
         {
           "id": "vn6dec-6",
           "number": 6,
-          "title": "القهوة السعودية",
-          "url": "https://docs.google.com/forms/d/e/1FAIpQLScJS7dyhD2KNC2G0a6pm8al_vxyjKr2h49Fy9-tAotLqPEjjA/viewform",
-          "shortUrl": "https://forms.gle/gHuoDqECPCZAXFWh6",
-          "questions": 7,
-          "verify": 1
+          "title": "الغلاف الجوي",
+          "url": "https://docs.google.com/forms/d/e/1FAIpQLSeIef7vKIgyLVZgVZXRnQ4FMYqlvQgF0DD6IfOQEpvCUUOl9w/viewform",
+          "shortUrl": "https://forms.gle/PfsRVvCK8fiPzYGT6",
+          "questions": 11
         },
         {
           "id": "vn6dec-7",
           "number": 7,
-          "title": "المثقف",
-          "url": "https://docs.google.com/forms/d/e/1FAIpQLScMWO9Ps_y97lW0XI9OE5o3oAvOLPThHpnb-PUgwzAbn12dfw/viewform",
-          "shortUrl": "https://forms.gle/5dXD7qVhjmWGGMqXA",
-          "questions": 5,
-          "verify": 1
+          "title": "العطف واللين",
+          "url": "https://docs.google.com/forms/d/e/1FAIpQLSdPmt3D5ImtxR6nW_ridLAuh95OqR0vLgNIZ7xGpXee13yhog/viewform",
+          "shortUrl": "https://forms.gle/eY85AP5g2xcJNrR46",
+          "questions": 10,
+          "verify": 2
         },
         {
           "id": "vn6dec-8",
           "number": 8,
-          "title": "تاريخ السعودية",
-          "url": "https://docs.google.com/forms/d/e/1FAIpQLSeenljyx1jisOc_qeuGXVfEayZ1e5ZIM5gCoHNb3_XAdyQkzQ/viewform",
-          "shortUrl": "https://forms.gle/n4dHwHVW9tnLkJWM8",
-          "questions": 5
+          "title": "المهارات",
+          "url": "https://docs.google.com/forms/d/e/1FAIpQLSfEwND-CTMJmkEptt6KjbMygGeNb7HC4qFIrAkudZlklcmwPQ/viewform",
+          "shortUrl": "https://forms.gle/gx8QGKz6wyXE5pnG8",
+          "questions": 9
         },
         {
           "id": "vn6dec-9",
           "number": 9,
-          "title": "المهارات",
-          "url": "https://docs.google.com/forms/d/e/1FAIpQLScFo-wsHUW8WYJvf718MqC4zexZz64XO0_PbYiQKK82A_Y6wA/viewform",
-          "shortUrl": "https://forms.gle/81UvTWajXTx9X25J7",
-          "questions": 5
+          "title": "مجمع الملك فهد",
+          "url": "https://docs.google.com/forms/d/e/1FAIpQLScNQp-reokKBmeuN7mM6_kxGtlNXvHxK1uFyC74ET7RTB3dUA/viewform",
+          "shortUrl": "https://forms.gle/NTrK1A79bTNMNy2u8",
+          "questions": 9
         },
         {
           "id": "vn6dec-10",
           "number": 10,
-          "title": "وسائل حماية البيئة",
-          "url": "https://docs.google.com/forms/d/e/1FAIpQLSfV5Zpo90OCG389evppXJBPBaCB7nh35bFTDF2LOTyL8O_pqw/viewform",
-          "shortUrl": "https://forms.gle/amiQTrNgBDpbErLQ7",
-          "questions": 3
-        },
-        {
-          "id": "vn6dec-11",
-          "number": 11,
-          "title": "حفظ القرآن عند الأطفال",
-          "url": "https://docs.google.com/forms/d/e/1FAIpQLSfqdBC-dGBgSmfhEJFFz1PwklyW7yEFQeWhZqdfUmkOe7HsDA/viewform",
-          "shortUrl": "https://forms.gle/Q4V9iRQra3vmjdgJ7",
-          "questions": 8,
-          "verify": 1
-        },
-        {
-          "id": "vn6dec-12",
-          "number": 12,
-          "title": "الحِلم والأناة",
-          "url": "https://docs.google.com/forms/d/e/1FAIpQLScxw23xSfdMm7TxNMOePbBe7u6sbHB-LMlyeO6QpbFrYD8zeg/viewform",
-          "shortUrl": "https://forms.gle/iiATZrmbgN5rxjdv5",
+          "title": "السراب",
+          "url": "https://docs.google.com/forms/d/e/1FAIpQLSd7A34wSCHeLHT0wGd8ahuWVwaDW5AmyaatWLNWfJ7tb_8Tmw/viewform",
+          "shortUrl": "https://forms.gle/W9EdcJe6rPBoKrgJ8",
           "questions": 9,
           "verify": 1
         },
         {
+          "id": "vn6dec-11",
+          "number": 11,
+          "title": "تحفيظ القرآن",
+          "url": "https://docs.google.com/forms/d/e/1FAIpQLSfzmnRwcSy8IKpAnwrfLY8zCopaOgvt39pg4-uouEJTR2KOGw/viewform",
+          "shortUrl": "https://forms.gle/wf3AHCtFdpixXTfU6",
+          "questions": 9,
+          "verify": 2
+        },
+        {
+          "id": "vn6dec-12",
+          "number": 12,
+          "title": "تاريخ المملكة",
+          "url": "https://docs.google.com/forms/d/e/1FAIpQLSdcsbNVx5Dmy832ImOKp0DrSSOMh6AskainpfvyNGhMr_l1mQ/viewform",
+          "shortUrl": "https://forms.gle/YLxQY8wQESnFQrJC6",
+          "questions": 9
+        },
+        {
           "id": "vn6dec-13",
           "number": 13,
-          "title": "التواضع",
-          "url": "https://docs.google.com/forms/d/e/1FAIpQLSds5eIHsHpFFQZ3HH1A1NbiujXKVwA0uSSdfwHwk5Rif16bPA/viewform",
-          "shortUrl": "https://forms.gle/rdREGXsqRXK5jJ9K7",
-          "questions": 4
+          "title": "الضباب",
+          "url": "https://docs.google.com/forms/d/e/1FAIpQLSd0VrHNTZHiPLM4RJ-gGP-W5wmZDL2oyRqsJ1fxPoBjnbeMDg/viewform",
+          "shortUrl": "https://forms.gle/o4XgxN3afkvt1T6d8",
+          "questions": 9,
+          "verify": 1
         },
         {
           "id": "vn6dec-14",
           "number": 14,
-          "title": "النجاح",
-          "url": "https://docs.google.com/forms/d/e/1FAIpQLScmWsZIc53wz6SIeaXmK60ILCwml9dxX6fnC-dtASFsWpFgmQ/viewform",
-          "shortUrl": "https://forms.gle/omcpjRBPdFSYUiek7",
-          "questions": 5
+          "title": "الاجتماعية",
+          "url": "https://docs.google.com/forms/d/e/1FAIpQLSeN4ke1dw4D4lqgpR-wDgpwN9uDWR05aE37IvBYsxrQKEu3Jg/viewform",
+          "shortUrl": "https://forms.gle/3iKqyTaqhtUdHL2MA",
+          "questions": 9
         },
         {
           "id": "vn6dec-15",
           "number": 15,
-          "title": "الضباب",
-          "url": "https://docs.google.com/forms/d/e/1FAIpQLSeeASytM3ic73Y3Xp3FIuKpJ3eO1Qv1-4pR147HAM2muT3a4w/viewform",
-          "shortUrl": "https://forms.gle/9YAvtb2hhJacbgbP9",
-          "questions": 6,
-          "verify": 1
+          "title": "جبل طويق",
+          "url": "https://docs.google.com/forms/d/e/1FAIpQLScAChtvj_yPUlDKQjBGaayHNlWk2EeIDcFaRF_MR2SZvBkIWw/viewform",
+          "shortUrl": "https://forms.gle/zBs8ZgNZUnuZiwLa6",
+          "questions": 8
         },
         {
           "id": "vn6dec-16",
           "number": 16,
-          "title": "البراكين",
-          "url": "https://docs.google.com/forms/d/e/1FAIpQLSdw08ndjX2JRIfHk47ol2lJLbPsuXtw4ErY5vAU13Pukx0RmA/viewform",
-          "shortUrl": "https://forms.gle/MyuZSqmtoBHfQNka7",
-          "questions": 3,
-          "verify": 1
+          "title": "رحلة النجاح",
+          "url": "https://docs.google.com/forms/d/e/1FAIpQLSfTItogxb5tz3iSL-AMM6-cA4WRZ_XNz8Hc_Iot5vVnVql2wQ/viewform",
+          "shortUrl": "https://forms.gle/1U1fEyek6PymGQhF9",
+          "questions": 7
         },
         {
           "id": "vn6dec-17",
           "number": 17,
-          "title": "اللطف في التعامل",
-          "url": "https://docs.google.com/forms/d/e/1FAIpQLSemJu9zQPV8inMlkCoXiWuy7n08KIswNPzeiYtHLDlNA1v13A/viewform",
-          "shortUrl": "https://forms.gle/T5L6aaz8W5WJo2YU7",
-          "questions": 4,
-          "verify": 1
+          "title": "تربية الطفل",
+          "url": "https://docs.google.com/forms/d/e/1FAIpQLScNkcwxyjQKWa6ZOfwvkbfMWw-yKqABr0TXyGXdib6Wt5omSQ/viewform",
+          "shortUrl": "https://forms.gle/VvPv4TQnKS3jjFAp8",
+          "questions": 7
         },
         {
           "id": "vn6dec-18",
           "number": 18,
-          "title": "الأندلس",
-          "url": "https://docs.google.com/forms/d/e/1FAIpQLSfpidk3IhRtxMIpEYlgOh86aQKKPBHXUVhc-NhKO6mTolYAdA/viewform",
-          "shortUrl": "https://forms.gle/7ZiSyTppegY5hDgQ9",
-          "questions": 6,
-          "verify": 1
+          "title": "المثقف",
+          "url": "https://docs.google.com/forms/d/e/1FAIpQLSd9aS_Ky4gDLuUqsUZzQ50SX74x3Qpu6A27icJ3yUa__9DHbw/viewform",
+          "shortUrl": "https://forms.gle/1V1TEE2rP19Gg3iw5",
+          "questions": 7
         },
         {
           "id": "vn6dec-19",
           "number": 19,
-          "title": "تأجيل الأعمال",
-          "url": "https://docs.google.com/forms/d/e/1FAIpQLSfeyY7m9sPGL7WdqyGm58aqt_MeknCyIiXl6oVXW8tGPMceQw/viewform",
-          "shortUrl": "https://forms.gle/MaT1MVFKy37FMnpW7",
-          "questions": 5,
-          "verify": 1,
-          "pending": true
+          "title": "التواضع",
+          "url": "https://docs.google.com/forms/d/e/1FAIpQLSc1nrYL9FXia0z1yQHn6QeiSDPPjvRvkUXvv8J-HgxTXm8o9Q/viewform",
+          "shortUrl": "https://forms.gle/PvVDmsWQQxwXnf1m7",
+          "questions": 7
         },
         {
           "id": "vn6dec-20",
           "number": 20,
-          "title": "المروءة",
-          "url": "https://docs.google.com/forms/d/e/1FAIpQLSebF6PYwnPJsVoGVh4ipRdQmLZukUY0D_lI8epJ7qS6JgvyLQ/viewform",
-          "shortUrl": "https://forms.gle/vVpziFJp1SucxV9T8",
-          "questions": 1,
-          "verify": 1,
-          "pending": true
+          "title": "التفكير",
+          "url": "https://docs.google.com/forms/d/e/1FAIpQLScprVF5N8afljPBGJUyUFV8g9BHT-Xxw4MVUyi8USaP4u_0lw/viewform",
+          "shortUrl": "https://forms.gle/RNoXTt2BTDpVtbyV9",
+          "questions": 5
         },
         {
           "id": "vn6dec-21",
           "number": 21,
-          "title": "النظام البيئي",
-          "url": "https://docs.google.com/forms/d/e/1FAIpQLSfGgUQM3V83T4JwnzYUQf6qFcL3-5J8MDy3_mhhuXhxxxoUSw/viewform",
-          "shortUrl": "https://forms.gle/sinMCKn2MQLuqVQc9",
-          "questions": 2,
-          "pending": true
+          "title": "مخترع المكنسة",
+          "url": "https://docs.google.com/forms/d/e/1FAIpQLSe6JgdAd2KvWEW4ssgK3yyS_Lyh2Dmo4znQoA5l0JAf4CsRYg/viewform",
+          "shortUrl": "https://forms.gle/dHJQYw96a9qQaFGn8",
+          "questions": 5
         },
         {
           "id": "vn6dec-22",
           "number": 22,
+          "title": "تأجيل الأعمال",
+          "url": "https://docs.google.com/forms/d/e/1FAIpQLSeVUEdg2plW5SX5zhKWjYuSsZwlebHTPFstpmMuoq8L6Z5EHQ/viewform",
+          "shortUrl": "https://forms.gle/U4py2bVHAJWsfQQA6",
+          "questions": 5,
+          "verify": 1
+        },
+        {
+          "id": "vn6dec-23",
+          "number": 23,
+          "title": "الإيثار",
+          "url": "https://docs.google.com/forms/d/e/1FAIpQLSeJm4AF_pKbOf7IhZHmadvB7rozS2WNWFCeOHKSNFEfE31Z2w/viewform",
+          "shortUrl": "https://forms.gle/qqErAenrq9UdEyH69",
+          "questions": 4
+        },
+        {
+          "id": "vn6dec-24",
+          "number": 24,
+          "title": "الجلود",
+          "url": "https://docs.google.com/forms/d/e/1FAIpQLSc-u_FWxWsPlXQ5tBU6lWqiekz7ITXooihJm-Zg2qCwBXZ1Cw/viewform",
+          "shortUrl": "https://forms.gle/yUmYekNdwy21wy3f6",
+          "questions": 3
+        },
+        {
+          "id": "vn6dec-25",
+          "number": 25,
+          "title": "رواسي الجبال",
+          "url": "https://docs.google.com/forms/d/e/1FAIpQLSdR0OYKBSVt3MhMUKdYMvEi_PNXMn5KwbhdxBnVlZVUPoibpA/viewform",
+          "shortUrl": "https://forms.gle/xxXyJzosvjTfSANXA",
+          "questions": 2
+        },
+        {
+          "id": "vn6dec-26",
+          "number": 26,
+          "title": "النقد",
+          "url": "https://docs.google.com/forms/d/e/1FAIpQLScUjFbmIE-oQlkxBTOGSRTIBPGATrjtiK5LLIPUW7bA39Vrww/viewform",
+          "shortUrl": "https://forms.gle/WwpS2oVA1LpM4GWr8",
+          "questions": 2
+        },
+        {
+          "id": "vn6dec-27",
+          "number": 27,
+          "title": "القلق",
+          "url": "https://docs.google.com/forms/d/e/1FAIpQLSdSLCGkliUULcdiQ-5X5Rjh6Mej5V7CRDU5i8k_rxnHli32jw/viewform",
+          "shortUrl": "https://forms.gle/66t6nQrbB17rG6SY7",
+          "questions": 2
+        },
+        {
+          "id": "vn6dec-28",
+          "number": 28,
+          "title": "إسماعيل الجزري",
+          "url": "https://docs.google.com/forms/d/e/1FAIpQLSff8OwEA6LA01j02ifqiARPBtYeC-FUZh8U9MpH7egpG4gkIA/viewform",
+          "shortUrl": "https://forms.gle/c7ESF9th4yVrdwTr7",
+          "questions": 2
+        },
+        {
+          "id": "vn6dec-29",
+          "number": 29,
+          "title": "المروءة",
+          "url": "https://docs.google.com/forms/d/e/1FAIpQLSdMlAcGL3K6UU8j7tMeGuLfdVblQkKLhImbILx0M_RMXV-FiA/viewform",
+          "shortUrl": "https://forms.gle/z9NXrBp1ke9329vx5",
+          "questions": 3,
+          "verify": 1,
+          "pending": true
+        },
+        {
+          "id": "vn6dec-30",
+          "number": 30,
           "title": "الأنبياء",
           "fileOnly": true,
           "pending": true
         },
         {
-          "id": "vn6dec-23",
-          "number": 23,
+          "id": "vn6dec-31",
+          "number": 31,
           "title": "الكمبيوتر",
-          "url": "https://docs.google.com/forms/d/e/1FAIpQLSdSWS2_SfkYuGeobe-CIhxsohmp-cdQaAZ001w7zEqTI1w-dQ/viewform",
-          "shortUrl": "https://forms.gle/FZCd8rgUnH4FYRhH7",
-          "questions": 1,
-          "pending": true
-        },
-        {
-          "id": "vn6dec-24",
-          "number": 24,
-          "title": "تربية الطفل",
-          "url": "https://docs.google.com/forms/d/e/1FAIpQLScPabaLs7tOqBpnmHq8f9Tp7XNNN_oLguxP-izNiFkwa99Zng/viewform",
-          "shortUrl": "https://forms.gle/5qpJ9CAV5wDuTxdR6",
+          "url": "https://docs.google.com/forms/d/e/1FAIpQLSdJNZKzz5W4B_Ykpp4PR0h0nTMQBVpgAEfaCo0q5U75JCWHWQ/viewform",
+          "shortUrl": "https://forms.gle/fTvpCJvc1M1F8Aqt6",
           "questions": 1,
           "pending": true
         }
