@@ -52,6 +52,13 @@ export default function ExamCard({ exam, badge, priorityLabel, locked, isFavorit
               {exam.verify === 1 ? "إجابة تحتاج تأكيدًا" : `${exam.verify} إجابات تحتاج تأكيدًا`}
             </span>
           )}
+          {/* A «الأكثر تكرارًا» section shown in the batch under its number there. */}
+          {exam.recurring && (
+            <span className="inline-flex items-center gap-1 rounded-lg bg-majd-cream/70 px-2 py-1 text-xs font-bold text-majd-ink ring-1 ring-inset ring-majd-gold/50">
+              <RepeatIcon className="h-3.5 w-3.5" />
+              من الأكثر تكرارًا
+            </span>
+          )}
           {exam.pending && (
             <span className="inline-flex items-center gap-1 rounded-lg bg-navy-50 px-2 py-1 text-xs font-semibold text-navy-600">
               <ClockIcon className="h-3.5 w-3.5" />

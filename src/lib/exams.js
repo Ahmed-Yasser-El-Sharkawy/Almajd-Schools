@@ -24,6 +24,7 @@ import { buildSearchKey, countNoun, formatDuration, QUESTIONS, MODELS, SECTIONS,
  * @property {number} [verify]     questions whose answer «تحتاج تأكيدًا في اللجنة»
  * @property {boolean} [pending]   «جارٍ تجميعه»: the section is still being collected
  * @property {boolean} [fileOnly]  kept for its number only: in the Word file, no form yet
+ * @property {boolean} [recurring] a «الأكثر تكرارًا» section shown in the batch under its number there
  * @property {string} url          canonical form URL (never rewritten)
  * @property {string|null} shortUrl
  * @property {string} searchKey    pre-folded text used by the search

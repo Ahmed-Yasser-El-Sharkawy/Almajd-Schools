@@ -202,6 +202,11 @@ for (const nb of NEW_BATCHES) {
       if (!item.shortUrl || !SHORT_URL.test(item.shortUrl)) problems.push(`${where}: رابط مختصر غير صالح في ${item.id}`)
       if (!(Number.isInteger(item.questions) && item.questions > 0)) problems.push(`${where}: عدد أسئلة غير صالح في ${item.id}`)
       for (const u of [item.url, item.shortUrl].filter(Boolean)) {
+        // A recurring section opens the same form as its card in the verbal list (v-<number>).
+        if (item.recurring) {
+          if (allUrls.get(u) !== `v-${item.number}`) problems.push(`${where}: ${item.id} معلَّم recurring لكن رابطه مش رابط القسم ${item.number} في اللفظي: ${u}`)
+          continue
+        }
         if (allUrls.has(u) && allUrls.get(u) !== item.id) problems.push(`${where}: رابط مكرر مع ${allUrls.get(u)}: ${u}`)
         allUrls.set(u, item.id)
       }
