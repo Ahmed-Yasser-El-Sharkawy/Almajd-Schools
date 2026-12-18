@@ -24,7 +24,12 @@ const QUICK_LINKS = [
  * (mirrored, so it rises on the other side) and both logos on a cream plaque,
  * since the logos' navy lettering would vanish straight on the navy field.
  */
-export default function Footer() {
+// On another page the in-page anchors (#top, #exams, #faq) belong to the home
+// page, so they are rewritten against it.
+const anchorOn = (base) => (href) => (!base || !href.startsWith("#") ? href : href === "#top" ? base : `${base}${href}`)
+
+export default function Footer({ linkBase }) {
+  const at = anchorOn(linkBase)
   return (
     <footer id="about" className="relative mt-24 bg-gradient-to-b from-majd-navy to-majd-deep text-navy-100 sm:mt-28 lg:mt-32">
       <Seam className="pointer-events-none absolute inset-x-0 bottom-[calc(100%-1px)] h-12 w-full -scale-x-100 sm:h-16 lg:h-[min(7.5vw,8rem)]" />
@@ -61,7 +66,7 @@ export default function Footer() {
           <ul className="mt-3 grid grid-cols-2 gap-x-4 text-[0.95rem] sm:gap-x-6">
             {QUICK_LINKS.map((l) => (
               <li key={l.href}>
-                <a href={l.href} className="inline-flex min-h-11 items-center gap-2.5 rounded text-navy-100 transition-colors hover:text-majd-gold-light focus-ring focus-visible:ring-offset-majd-navy">
+                <a href={at(l.href)} className="inline-flex min-h-11 items-center gap-2.5 rounded text-navy-100 transition-colors hover:text-majd-gold-light focus-ring focus-visible:ring-offset-majd-navy">
                   <Diamond className="size-1.5" />
                   {l.label}
                 </a>

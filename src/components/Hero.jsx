@@ -7,10 +7,11 @@ import centerLogo from "../assets/almajd-center-logo-hd.webp"
 import SearchBar from "./SearchBar.jsx"
 import { COLLECTIONS } from "../lib/exams.js"
 import { Seam, BottomRibbons, Rosette, DiamondMark, GradCap, BooksStack, PenCup } from "./HeroArt.jsx"
-import { MockArt, QuantArt, VerbalArt } from "./SubjectArt.jsx"
-import { ArrowIcon, ClockIcon, ExamIcon, LayersIcon, QuestionsIcon } from "./icons.jsx"
+import { MockArt, QuantArt, SecondaryArt, VerbalArt } from "./SubjectArt.jsx"
+import { ArrowIcon, ClockIcon, ExamIcon, LayersIcon, LockIcon, QuestionsIcon } from "./icons.jsx"
 import { countNoun, formatDuration, EXAMS, QUESTIONS, SECTIONS } from "../lib/arabic.js"
 import { CardRule, Diamond, TitleRule } from "./Ornaments.jsx"
+import SECONDARY from "../data/secondary-meta.json"
 
 // Card order follows the artwork: quantitative on the right, which is first
 // in RTL. Collections are grouped by their `subject`, so a collection added
@@ -101,6 +102,10 @@ export default function Hero({ query, onQueryChange, counts, active, onPickColle
               <MockCard collection={c} count={counts.get(c.key) ?? 0} selected={c.key === active} onPick={onPickCollection} />
             </div>
           ))}
+
+          <div className="majd-mock mt-4 lg:mt-[2vw]">
+            <SecondaryCard meta={SECONDARY} />
+          </div>
 
           <p className="mt-8 flex items-center justify-center gap-3 font-display text-[1.3rem] font-semibold text-majd-paper [word-spacing:0.08em] sm:gap-4 sm:text-[1.45rem] lg:mt-[2.4vw] lg:text-[clamp(1.45rem,2.1vw,2.3rem)]">
             <span aria-hidden="true" className="hidden h-0.5 w-20 rounded-full bg-gradient-to-r from-majd-gold-light to-transparent sm:block lg:w-[9vw]" />
@@ -214,6 +219,64 @@ function MockCard({ collection, count, selected, onPick }) {
         ابدأ الاختبارات الشاملة
         <ArrowIcon className="h-5 w-5 text-majd-gold-light" />
       </button>
+    </section>
+  )
+}
+
+/**
+ * The way into the secondary-school exams, a separate page behind a password
+ * (secondary/index.html). Same banner as the mock exams; only the counts are
+ * public, read from secondary-meta.json, which the encryption script writes.
+ */
+function SecondaryCard({ meta }) {
+  const facts = [
+    ...meta.grades.map((g) => ({ Icon: ExamIcon, text: g.count ? (g.quant || g.verbal ? `${g.short}: ${g.quant} كمي + ${g.verbal} لفظي` : `${g.short}: ${countNoun(g.count, EXAMS)}`) : `${g.short}: قريبًا` })),
+    { Icon: QuestionsIcon, text: `${countNoun(meta.questions, QUESTIONS)} لكل اختبار` },
+    { Icon: LockIcon, text: "الدخول بكلمة مرور" },
+  ]
+
+  return (
+    <section
+      aria-labelledby="secondary-card-title"
+      className="majd-card majd-mock-card relative rounded-[1.4rem] transition duration-200 hover:-translate-y-1 motion-reduce:transform-none motion-reduce:transition-none"
+    >
+      <SecondaryArt className="majd-area-art majd-mock-art" />
+
+      <span aria-hidden="true" className="majd-area-rule w-px bg-gradient-to-b from-transparent via-majd-gold to-transparent" />
+
+      <div className="majd-area-label">
+        <p className="inline-flex items-center gap-1.5 rounded-full bg-majd-gold-pale px-3 py-1 text-xs font-bold text-gold-900 ring-1 ring-inset ring-majd-gold/60 sm:text-sm">
+          <Diamond className="size-1.5" />
+          خاص بطلاب مدارس المجد الأهلية
+        </p>
+        <h2 id="secondary-card-title" className="majd-mock-title mt-2 font-display font-extrabold leading-tight text-majd-ink">
+          اختبارات الثانوي
+        </h2>
+        <p className="mt-1 text-sm leading-relaxed text-navy-600 sm:text-base">
+          اختبارات أولى ثانوي وثانية ثانوي: الكمي في نموذج واللفظي في نموذج منفصل.
+        </p>
+      </div>
+
+      <ul aria-label="تفاصيل اختبارات الثانوي" className="majd-area-stats flex flex-wrap gap-2">
+        {facts.map(({ Icon, text }) => (
+          <li
+            key={text}
+            className="inline-flex items-center gap-1.5 rounded-full border border-majd-gold/50 bg-white/85 px-3 py-1.5 text-[0.8125rem] font-bold text-majd-ink sm:text-sm"
+          >
+            <Icon className="h-4 w-4 shrink-0 text-majd-gold-dark" />
+            <span className="tabular-nums">{text}</span>
+          </li>
+        ))}
+      </ul>
+
+      {/* Stretched over the whole card, like the mock exams' button. */}
+      <a
+        href={`${import.meta.env.BASE_URL}secondary/`}
+        className="majd-area-cta inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-majd-ink px-6 py-3 font-display text-base font-bold text-white shadow-[inset_0_0_0_1px_rgb(235_203_126/0.55),0_10px_22px_-12px_rgb(10_35_82/0.8)] transition-colors hover:bg-majd-navy after:absolute after:-inset-[3px] after:rounded-[1.4rem] after:content-[''] focus-visible:outline-none focus-visible:ring-0 focus-visible:ring-offset-0 focus-visible:after:ring-4 focus-visible:after:ring-majd-gold-light sm:text-lg"
+      >
+        ادخل اختبارات الثانوي
+        <ArrowIcon className="h-5 w-5 text-majd-gold-light" />
+      </a>
     </section>
   )
 }

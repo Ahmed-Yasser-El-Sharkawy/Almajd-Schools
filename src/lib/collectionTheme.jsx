@@ -18,6 +18,7 @@ const THEMES = {
   "quant-releases": { Icon: LayersIcon, tabIcon: TAB_ICON, badge: BADGE },
   general: { Icon: GridIcon, tabIcon: TAB_ICON, badge: BADGE },
   comprehensive: { Icon: ExamIcon, tabIcon: TAB_ICON, badge: BADGE },
+  secondary: { Icon: ExamIcon, tabIcon: TAB_ICON, badge: BADGE },
 }
 
 export const getTheme = (key) => THEMES[key] ?? THEMES.verbal

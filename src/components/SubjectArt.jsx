@@ -148,3 +148,36 @@ export function MockArt({ className }) {
     </svg>
   )
 }
+
+/**
+ * The secondary-school exams' banner: two stacked exam papers with a padlock
+ * on the front one, since that page opens with a password. Decorative.
+ */
+export function SecondaryArt({ className }) {
+  const id = useSvgId()
+  return (
+    <svg viewBox="0 0 212 152" className={className} {...hidden}>
+      <Glow id={`${id}g`} cx={150} cy={86} r={50} />
+      <g fill="none" stroke={INK} strokeLinecap="round" strokeLinejoin="round">
+        {/* back paper */}
+        <rect x="64" y="8" width="92" height="112" rx="10" fill={PAPER} strokeWidth="4.5" transform="rotate(8 110 64)" />
+        {/* front paper */}
+        <rect x="26" y="20" width="96" height="122" rx="10" fill={PAPER} strokeWidth="5" />
+        <rect x="40" y="34" width="52" height="11" rx="3" fill={INK} stroke="none" />
+        {[62, 82, 102].map((y, i) => (
+          <g key={y}>
+            <circle cx="47" cy={y} r="6" fill={i === 0 ? "#C99A3F" : PAPER} strokeWidth="3.5" />
+            <path d={`M61 ${y}H${i % 2 ? 92 : 106}`} strokeWidth="4" />
+          </g>
+        ))}
+        {/* padlock */}
+        <path d="M136 84V70a22 22 0 0 1 44 0v14" strokeWidth="6" />
+        <rect x="124" y="82" width="68" height="54" rx="10" fill={PAPER} strokeWidth="5" />
+        <circle cx="158" cy="104" r="6.5" fill="#C99A3F" stroke="none" />
+        <path d="M158 109V122" stroke="#C99A3F" strokeWidth="5" />
+        {/* ground line */}
+        <path d="M14 146H206" strokeWidth="4" />
+      </g>
+    </svg>
+  )
+}

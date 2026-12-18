@@ -13,7 +13,9 @@ const LINKS = [
 const UNDERLINE =
   "relative after:absolute after:inset-x-3 after:bottom-1 after:h-0.5 after:origin-center after:scale-x-0 after:rounded-full after:bg-majd-gold after:transition-transform after:duration-200 after:content-[''] hover:after:scale-x-100 focus-visible:after:scale-x-100 motion-reduce:after:transition-none"
 
-export default function Header() {
+// A page other than the home one (the secondary-school exams) passes its own
+// links and points the logo at the home page.
+export default function Header({ links = LINKS, homeHref = "#top" }) {
   const [open, setOpen] = useState(false)
 
   useEffect(() => {
@@ -30,7 +32,7 @@ export default function Header() {
       <div aria-hidden="true" className="h-px bg-gradient-to-l from-transparent via-majd-gold to-transparent" />
 
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-2">
-        <a href="#top" className="flex items-center gap-2.5 rounded-lg focus-ring sm:gap-3">
+        <a href={homeHref} className="flex items-center gap-2.5 rounded-lg focus-ring sm:gap-3">
           <img src={logo} alt="" width="670" height="412" className="h-10 w-auto sm:h-12" />
           <span aria-hidden="true" className="h-9 w-px bg-gradient-to-b from-transparent via-majd-gold to-transparent" />
           <span className="flex flex-col leading-tight">
@@ -40,7 +42,7 @@ export default function Header() {
         </a>
 
         <nav aria-label="التنقل الرئيسي" className="hidden items-center gap-1 sm:flex">
-          {LINKS.map((l, i) => (
+          {links.map((l, i) => (
             <span key={l.href} className="flex items-center gap-1">
               {i > 0 && <Diamond className="size-1.5" />}
               <a
@@ -69,7 +71,7 @@ export default function Header() {
 
       <nav id="mobile-nav" hidden={!open} aria-label="التنقل للجوال" className="bg-white sm:hidden">
         <ul className="mx-auto max-w-6xl px-4 py-2">
-          {LINKS.map((l) => (
+          {links.map((l) => (
             <li key={l.href}>
               <a
                 href={l.href}
