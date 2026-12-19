@@ -1,0 +1,68 @@
+{
+  "id": "./",
+  "name": "بنك المجد لنماذج القدرات — مركز المجد",
+  "short_name": "بنك المجد",
+  "description": "نماذج واختبارات القدرات الكمية واللفظية من مركز المجد للقدرات والتحصيلي — مدارس المجد الأهلية.",
+  "lang": "ar-SA",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "launch_handler": { "client_mode": ["navigate-existing", "auto"] },
+  "theme_color": "#0A2352",
+  "background_color": "#FFFCF5",
+  "categories": ["education"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "screenshots": [
+    {
+      "src": "screenshots/phone.webp",
+      "sizes": "824x1830",
+      "type": "image/webp",
+      "form_factor": "narrow",
+      "label": "الصفحة الرئيسية لبنك المجد على الجوال"
+    },
+    {
+      "src": "screenshots/desktop.webp",
+      "sizes": "1440x900",
+      "type": "image/webp",
+      "form_factor": "wide",
+      "label": "الصفحة الرئيسية لبنك المجد على الكمبيوتر"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "أقسام الكمي الحديثة",
+      "short_name": "الكمي",
+      "url": "quant-sections/",
+      "icons": [{ "src": "icons/shortcut-96.png", "sizes": "96x96", "type": "image/png" }]
+    },
+    {
+      "name": "أقسام اللفظي الحديثة",
+      "short_name": "اللفظي",
+      "url": "verbal/",
+      "icons": [{ "src": "icons/shortcut-96.png", "sizes": "96x96", "type": "image/png" }]
+    },
+    {
+      "name": "الاختبارات الشاملة (لفظي وكمي)",
+      "short_name": "الشاملة",
+      "url": "comprehensive/",
+      "icons": [{ "src": "icons/shortcut-96.png", "sizes": "96x96", "type": "image/png" }]
+    },
+    {
+      "name": "اختبارات الثانوي",
+      "short_name": "الثانوي",
+      "url": "secondary/",
+      "icons": [{ "src": "icons/shortcut-96.png", "sizes": "96x96", "type": "image/png" }]
+    }
+  ],
+  "related_applications": [
+    { "platform": "webapp", "url": "https://ahmed-yasser-el-sharkawy.github.io/Almajd-Schools/manifest.webmanifest" }
+  ],
+  "prefer_related_applications": false
+}
