@@ -25,6 +25,11 @@ const KEEP = new Set([PRECACHE, PAGES, FONTS])
 const NETWORK_TIMEOUT_MS = 4000
 
 const abs = (path) => new URL(path, SCOPE).href
+// Servers may answer with `Vary: Origin`, and the browser fetches module
+// scripts with an Origin header that the precache's own requests lack: a
+// plain match would then miss every bundle offline. What is cached here is
+// the same file whoever asked for it, so lookups ignore Vary.
+const MATCH = { ignoreVary: true }
 // Vite names everything under assets/ by its content hash: a name never
 // changes meaning, so these can come from the HTTP cache and live forever.
 const isHashed = (path) => path.startsWith("assets/")
@@ -98,13 +103,14 @@ async function page(event, url) {
   try {
     return await withTimeout(network, NETWORK_TIMEOUT_MS)
   } catch {
-    const saved = (await cache.match(pageKey(url))) || (await caches.match(abs(shellFor(url)), { cacheName: PRECACHE }))
+    const saved =
+      (await cache.match(pageKey(url), MATCH)) || (await caches.match(abs(shellFor(url)), { ...MATCH, cacheName: PRECACHE }))
     return saved || network
   }
 }
 
 async function asset(request, url) {
-  const cached = await caches.match(request, { cacheName: PRECACHE })
+  const cached = await caches.match(request, { ...MATCH, cacheName: PRECACHE })
   if (cached) return cached
   const response = await fetch(request)
   if (response.ok && isHashed(url.href.slice(SCOPE.length))) {

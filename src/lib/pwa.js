@@ -49,7 +49,6 @@ let state = {
   installedEarlier: false, // the browser says this device already has the app
   justInstalled: false, // installed from this page, a moment ago
   guideOpen: false,
-  ctaInView: true, // the banner's install button is on screen
 }
 const listeners = new Set()
 function set(patch) {
@@ -67,7 +66,7 @@ export function useInstall() {
   return useSyncExternalStore(subscribe, getState, getState)
 }
 
-/** The buttons show unless the app is open as an app, or already on this device. */
+/** The button shows unless the app is open as an app, or already on this device. */
 export const canOfferInstall = (s) => !s.standalone && !s.installedEarlier
 
 /**
@@ -93,7 +92,6 @@ export async function install() {
 }
 
 export const closeGuide = () => set({ guideOpen: false })
-export const setCtaInView = (ctaInView) => state.ctaInView !== ctaInView && set({ ctaInView })
 
 if (typeof window !== "undefined") {
   window.addEventListener("beforeinstallprompt", (event) => {

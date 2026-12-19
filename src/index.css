@@ -16,10 +16,14 @@
     line-height: 1.7;
   }
 
-  /* The RTL layout must never produce a sideways scrollbar. */
+  /* The RTL layout must never produce a sideways scrollbar. `clip`, not
+     `hidden`: hidden on both html and body makes body a scroll container
+     that never scrolls, which silently stops the sticky header from
+     sticking. Browsers without `clip` (Safari < 16) keep `hidden`. */
   html,
   body {
     overflow-x: hidden;
+    overflow-x: clip;
   }
 
   :focus-visible {

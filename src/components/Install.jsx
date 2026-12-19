@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react"
-import { canOfferInstall, closeGuide, install, setCtaInView, useInstall } from "../lib/pwa.js"
+import { canOfferInstall, closeGuide, install, useInstall } from "../lib/pwa.js"
 import {
   CheckIcon,
   CloseIcon,
@@ -17,104 +17,52 @@ import { Diamond } from "./Ornaments.jsx"
 const APP_ICON = `${import.meta.env.BASE_URL}icons/icon-192.png`
 
 /**
- * The banner's install button, under the tagline on phones and desktops. It
- * hands over to the browser's own install dialog where there is one and to
- * the how-to dialog everywhere else. Gone once the app runs as an app.
+ * The header's install button, on every page width. It hands over to the
+ * browser's own install dialog where there is one and to the how-to dialog
+ * everywhere else, and is gone once the app runs as an app. Phones get the
+ * icon alone, beside the menu button (the full name stays for screen readers);
+ * from 480px it reads «تثبيت», and «تثبيت التطبيق» on desktops (lg), the only
+ * width where it fits next to the nav links.
  */
-export function InstallCta({ className = "" }) {
+export function InstallButton() {
   const s = useInstall()
-  const ref = useRef(null)
-  const show = canOfferInstall(s) && !s.justInstalled
-
-  // While this button is on screen the header does not repeat it.
-  useEffect(() => {
-    const el = ref.current
-    if (!el || typeof IntersectionObserver === "undefined") return
-    const io = new IntersectionObserver(([entry]) => setCtaInView(entry.isIntersecting))
-    io.observe(el)
-    return () => io.disconnect()
-  }, [show])
-
-  if (s.justInstalled) {
-    return (
-      <div className={className}>
-        <p
-          role="status"
-          className="mx-auto inline-flex max-w-full items-center gap-2 rounded-full bg-white/90 px-4 py-2 text-sm font-bold text-emerald-800 shadow-sm ring-1 ring-emerald-300 sm:text-base"
-        >
-          <CheckIcon className="size-5 shrink-0" />
-          تم تثبيت التطبيق؛ افتحه من الشاشة الرئيسية أو قائمة التطبيقات
-        </p>
-      </div>
-    )
-  }
-  if (!show) return null
-
-  return (
-    <div ref={ref} className={className}>
-      <button
-        type="button"
-        onClick={install}
-        className="majd-install group inline-flex max-w-full items-center gap-3 rounded-full py-1.5 pe-1.5 ps-2 text-white transition duration-200 hover:-translate-y-0.5 hover:brightness-110 focus-ring motion-reduce:transform-none sm:gap-3.5 lg:py-2 lg:pe-2 lg:ps-2.5"
-      >
-        <img src={APP_ICON} alt="" width="192" height="192" className="size-12 shrink-0 drop-shadow-md lg:size-14" />
-        <span className="flex min-w-0 flex-col items-start text-start leading-tight">
-          <span className="font-display text-[1.2rem] font-extrabold [word-spacing:0.06em] sm:text-[1.3rem] lg:text-[1.45rem]">
-            ثبّت التطبيق على جهازك
-          </span>
-          <span className="mt-0.5 text-[0.78rem] font-semibold text-majd-gold-light sm:text-[0.8125rem] lg:text-sm">
-            مجاني · يفتح بلمسة دون المتصفح
-          </span>
-        </span>
-        <span
-          aria-hidden="true"
-          className="ms-1 grid size-10 shrink-0 place-items-center rounded-full bg-white/10 ring-1 ring-majd-gold-light/50 transition-colors group-hover:bg-white/15 lg:size-11"
-        >
-          <DownloadIcon className="size-5 text-majd-gold-light motion-safe:group-hover:animate-[majd-nudge_.6s_ease-in-out]" />
-        </span>
-      </button>
-    </div>
-  )
-}
-
-/**
- * The header's copy of the button, for wide screens only (the phone header
- * has no room; its menu carries it instead). It shows once the banner's
- * button has scrolled away, so the two are never on screen together.
- */
-export function InstallHeaderButton() {
-  const s = useInstall()
-  if (!canOfferInstall(s) || s.justInstalled || s.ctaInView) return null
+  if (!canOfferInstall(s) || s.justInstalled) return null
   return (
     <button
       type="button"
       onClick={install}
-      className="majd-install hidden h-10 animate-fade-up items-center gap-2 rounded-full pe-4 ps-3 font-display text-base font-bold text-white transition hover:brightness-110 focus-ring motion-reduce:animate-none lg:inline-flex"
+      title="تثبيت التطبيق على جهازك"
+      className="majd-install group inline-flex size-[2.625rem] shrink-0 animate-fade-up items-center justify-center gap-1.5 rounded-full font-display text-base font-bold text-white transition hover:brightness-110 focus-ring motion-reduce:animate-none min-[480px]:w-auto min-[480px]:pe-4 min-[480px]:ps-3 md:gap-2 md:text-[1.05rem]"
     >
-      <DownloadIcon className="size-[1.125rem] text-majd-gold-light" />
-      ثبّت التطبيق
+      <DownloadIcon className="size-5 shrink-0 text-majd-gold-light motion-safe:group-hover:animate-[majd-nudge_.6s_ease-in-out]" />
+      <span className="sr-only min-[480px]:not-sr-only">
+        تثبيت<span className="max-lg:sr-only"> التطبيق</span>
+      </span>
     </button>
   )
 }
 
-/** The phone menu's entry. */
-export function InstallMenuItem({ onSelect }) {
-  const s = useInstall()
-  if (!canOfferInstall(s) || s.justInstalled) return null
+/** Confirms an install made from this page, then gets out of the way. */
+export function InstallToast() {
+  const { justInstalled } = useInstall()
+  const [visible, setVisible] = useState(false)
+  useEffect(() => {
+    if (!justInstalled) return
+    setVisible(true)
+    const t = setTimeout(() => setVisible(false), 6000)
+    return () => clearTimeout(t)
+  }, [justInstalled])
+
   return (
-    <li>
-      <button
-        type="button"
-        onClick={() => {
-          onSelect?.()
-          install()
-        }}
-        className="flex w-full items-center gap-3 rounded-lg px-3 py-3 text-start font-display text-lg font-bold text-majd-ink transition-colors hover:bg-majd-cream/50 focus-ring"
-      >
-        <DownloadIcon className="size-5 text-majd-gold-dark" />
-        ثبّت التطبيق على جوالك
-      </button>
-    </li>
+    <div role="status" className="pointer-events-none fixed inset-x-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-50 flex justify-center">
+      {visible && (
+        <p className="pointer-events-auto flex max-w-md animate-fade-up items-center gap-3 rounded-2xl bg-majd-ink px-4 py-3 text-sm font-bold text-white shadow-[inset_0_0_0_1px_rgb(235_203_126/0.55),0_18px_36px_-14px_rgb(2_10_30/0.7)] motion-reduce:animate-none sm:text-base">
+          <img src={APP_ICON} alt="" width="192" height="192" className="size-10 shrink-0" />
+          <span>تم تثبيت «بنك المجد»؛ افتحه من الشاشة الرئيسية أو قائمة التطبيقات.</span>
+          <CheckIcon className="size-5 shrink-0 text-majd-gold-light" />
+        </p>
+      )}
+    </div>
   )
 }
 
@@ -142,7 +90,7 @@ const GUIDES = {
     lead: "على iPhone وiPad يُثبَّت التطبيق من Safari في ثلاث خطوات:",
     steps: [
       <>اضغط زر المشاركة <Glyph Icon={ShareIcon} /> في شريط Safari، أو زر <Glyph Icon={DotsIcon} /> ثم «مشاركة».</>,
-      <>مرّر القائمة واختر «إضافة إلى الشاشة الرئيسية» <Glyph Icon={PlusSquareIcon} />.</>,
+      <>مرّر القائمة واختر <Glyph Icon={PlusSquareIcon} /> «إضافة إلى الشاشة الرئيسية».</>,
       <>اضغط «إضافة» في الأعلى، {DONE}</>,
     ],
     note: "فتحت الرابط من واتساب أو انستقرام؟ افتحه أولًا في Safari ثم اتبع الخطوات.",
@@ -211,7 +159,7 @@ const GUIDES = {
     steps: [
       <>انسخ رابط الموقع من الزر أدناه.</>,
       <>افتحه في Chrome أو Microsoft Edge.</>,
-      <>اضغط «ثبّت التطبيق على جهازك» من جديد.</>,
+      <>اضغط «تثبيت التطبيق» أعلى الصفحة من جديد.</>,
     ],
     copy: true,
   },
@@ -221,7 +169,7 @@ const GUIDES = {
     steps: [
       <>افتح قائمة التطبيق <Glyph Icon={DotsVerticalIcon} /> أو <Glyph Icon={DotsIcon} /> في الأعلى.</>,
       <>اختر «فتح في المتصفح»، أو انسخ الرابط من الزر أدناه والصقه في Chrome أو Safari.</>,
-      <>اضغط «ثبّت التطبيق على جهازك» من جديد.</>,
+      <>اضغط «تثبيت التطبيق» أعلى الصفحة من جديد.</>,
     ],
     copy: true,
   },

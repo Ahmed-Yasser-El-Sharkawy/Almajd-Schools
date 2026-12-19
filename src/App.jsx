@@ -13,7 +13,7 @@ import BatchNotice from "./components/BatchNotice.jsx"
 import ShareButton from "./components/ShareButton.jsx"
 import Faq from "./components/Faq.jsx"
 import Footer from "./components/Footer.jsx"
-import { InstallGuide } from "./components/Install.jsx"
+import { InstallGuide, InstallToast } from "./components/Install.jsx"
 import { Diamond, SectionHeading } from "./components/Ornaments.jsx"
 import { Rosette } from "./components/HeroArt.jsx"
 import { ALL_EXAMS, COLLECTIONS, buildRanges, countByCollection, getCollection, isShown, isUsable, selectExams } from "./lib/exams.js"
@@ -125,6 +125,7 @@ export default function App() {
 
       <Header install />
       <InstallGuide />
+      <InstallToast />
       <Hero
         query={state.q}
         onQueryChange={(q) => patch({ q })}
