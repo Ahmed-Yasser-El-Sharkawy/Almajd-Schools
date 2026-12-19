@@ -5,6 +5,7 @@
 import schoolsLogo from "../assets/almajd-schools-logo-hd.webp"
 import centerLogo from "../assets/almajd-center-logo-hd.webp"
 import SearchBar from "./SearchBar.jsx"
+import { InstallCta } from "./Install.jsx"
 import { COLLECTIONS } from "../lib/exams.js"
 import { Seam, BottomRibbons, Rosette, DiamondMark, GradCap, BooksStack, PenCup } from "./HeroArt.jsx"
 import { MockArt, QuantArt, SecondaryArt, VerbalArt } from "./SubjectArt.jsx"
@@ -76,6 +77,8 @@ export default function Hero({ query, onQueryChange, counts, active, onPickColle
             <p className="majd-pill mx-auto mt-3 w-fit max-w-full text-balance rounded-[1.75rem] px-5 py-1.5 font-display text-[clamp(1rem,4.6vw,1.2rem)] font-bold leading-relaxed text-majd-ink [word-spacing:0.06em] sm:mt-[1vw] sm:rounded-full sm:px-[3.6vw] sm:py-[0.5vw] sm:text-[clamp(1.15rem,2.4vw,2.6rem)]">
               نماذج اختبارات القدرات الكمية واللفظية في مكان واحد
             </p>
+
+            <InstallCta className="mt-5 flex justify-center sm:mt-[1.4vw]" />
           </div>
         </div>
       </div>

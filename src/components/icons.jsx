@@ -82,3 +82,26 @@ export const AlertIcon = (p) => (
 export const QuestionsIcon = (p) => (
   <svg viewBox="0 0 24 24" {...base} {...p}><circle cx="12" cy="12" r="9" /><path d="M9.6 9.3a2.5 2.5 0 0 1 4.85.85c0 1.7-2.45 2.2-2.45 3.6" /><path d="M12 17h.01" /></svg>
 )
+// ---- Installing the app ----------------------------------------------------
+// Arrow into a tray: the install button.
+export const DownloadIcon = (p) => (
+  <svg viewBox="0 0 24 24" {...base} {...p}><path d="M12 3.5v11M7.5 10l4.5 4.5 4.5-4.5" /><path d="M4 15.5v2.5A2.5 2.5 0 0 0 6.5 20.5h11a2.5 2.5 0 0 0 2.5-2.5v-2.5" /></svg>
+)
+// The glyphs a student looks for in their own browser, drawn the way the
+// browsers draw them, so the how-to dialog's steps can be matched by eye.
+export const PlusSquareIcon = (p) => (
+  <svg viewBox="0 0 24 24" {...base} {...p}><rect x="3.5" y="3.5" width="17" height="17" rx="4" /><path d="M12 8v8M8 12h8" /></svg>
+)
+export const DotsVerticalIcon = (p) => (
+  <svg viewBox="0 0 24 24" {...base} strokeWidth={2.75} {...p}><path d="M12 5h.01M12 12h.01M12 19h.01" /></svg>
+)
+export const DotsIcon = (p) => (
+  <svg viewBox="0 0 24 24" {...base} strokeWidth={2.75} {...p}><path d="M5 12h.01M12 12h.01M19 12h.01" /></svg>
+)
+// Monitor with a down arrow: Chrome's and Edge's install icon in the address bar.
+export const InstallAppIcon = (p) => (
+  <svg viewBox="0 0 24 24" {...base} {...p}><path d="M9 4.5H5.5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-3" /><path d="M8.5 21h7M12 17.5V21" /><path d="M16 3v7.5M13 7.5l3 3 3-3" /></svg>
+)
+export const ExternalIcon = (p) => (
+  <svg viewBox="0 0 24 24" {...base} {...p}><path d="M14 4h6v6M20 4l-8.5 8.5" /><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4" /></svg>
+)

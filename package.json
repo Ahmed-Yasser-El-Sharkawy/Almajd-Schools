@@ -6,7 +6,8 @@
   "homepage": "https://Ahmed-Yasser-El-Sharkawy.github.io/Almajd-Schools/",
   "scripts": {
     "dev": "vite",
-    "build": "npm run validate-data && vite build && node scripts/prerender.mjs",
+    "build": "npm run validate-data && vite build && node scripts/prerender.mjs && node scripts/build-sw.mjs",
+    "icons": "python scripts/make-icons.py",
     "preview": "vite preview",
     "validate-data": "node scripts/validate-data.mjs",
     "build-data": "node scripts/build-data.mjs",

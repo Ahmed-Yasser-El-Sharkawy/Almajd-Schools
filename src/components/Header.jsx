@@ -2,6 +2,7 @@ import { useEffect, useState } from "react"
 import logo from "../assets/almajd-schools-logo-hd.webp"
 import { MenuIcon, CloseIcon } from "./icons.jsx"
 import { Diamond } from "./Ornaments.jsx"
+import { InstallHeaderButton, InstallMenuItem } from "./Install.jsx"
 
 const LINKS = [
   { href: "#exams", label: "الاختبارات" },
@@ -14,8 +15,9 @@ const UNDERLINE =
   "relative after:absolute after:inset-x-3 after:bottom-1 after:h-0.5 after:origin-center after:scale-x-0 after:rounded-full after:bg-majd-gold after:transition-transform after:duration-200 after:content-[''] hover:after:scale-x-100 focus-visible:after:scale-x-100 motion-reduce:after:transition-none"
 
 // A page other than the home one (the secondary-school exams) passes its own
-// links and points the logo at the home page.
-export default function Header({ links = LINKS, homeHref = "#top" }) {
+// links and points the logo at the home page. `install` adds the install
+// button (wide screens) and menu entry (phones); the home page sets it.
+export default function Header({ links = LINKS, homeHref = "#top", install = false }) {
   const [open, setOpen] = useState(false)
 
   useEffect(() => {
@@ -41,19 +43,22 @@ export default function Header({ links = LINKS, homeHref = "#top" }) {
           </span>
         </a>
 
-        <nav aria-label="التنقل الرئيسي" className="hidden items-center gap-1 sm:flex">
-          {links.map((l, i) => (
-            <span key={l.href} className="flex items-center gap-1">
-              {i > 0 && <Diamond className="size-1.5" />}
-              <a
-                href={l.href}
-                className={`rounded-lg px-3 py-2 font-display text-[1.05rem] font-bold text-majd-ink transition-colors hover:text-majd-navy focus-ring ${UNDERLINE}`}
-              >
-                {l.label}
-              </a>
-            </span>
-          ))}
-        </nav>
+        <div className="hidden items-center gap-3 sm:flex">
+          <nav aria-label="التنقل الرئيسي" className="flex items-center gap-1">
+            {links.map((l, i) => (
+              <span key={l.href} className="flex items-center gap-1">
+                {i > 0 && <Diamond className="size-1.5" />}
+                <a
+                  href={l.href}
+                  className={`rounded-lg px-3 py-2 font-display text-[1.05rem] font-bold text-majd-ink transition-colors hover:text-majd-navy focus-ring ${UNDERLINE}`}
+                >
+                  {l.label}
+                </a>
+              </span>
+            ))}
+          </nav>
+          {install && <InstallHeaderButton />}
+        </div>
 
         <button
           type="button"
@@ -83,6 +88,7 @@ export default function Header({ links = LINKS, homeHref = "#top" }) {
               </a>
             </li>
           ))}
+          {install && <InstallMenuItem onSelect={() => setOpen(false)} />}
         </ul>
         <div aria-hidden="true" className="h-px bg-gradient-to-l from-transparent via-majd-gold/70 to-transparent" />
       </nav>

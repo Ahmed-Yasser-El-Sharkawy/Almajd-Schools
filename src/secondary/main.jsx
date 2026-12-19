@@ -1,3 +1,5 @@
+// Registers the service worker: this page is part of the installed app too.
+import "../lib/pwa.js"
 import React from "react"
 import ReactDOM from "react-dom/client"
 import SecondaryApp from "./SecondaryApp.jsx"

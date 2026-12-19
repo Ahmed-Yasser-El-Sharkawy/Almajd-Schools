@@ -1,3 +1,5 @@
+// First, so the browser's install offer is caught however early it fires.
+import './lib/pwa.js'
 import React from 'react'
 import ReactDOM from 'react-dom/client'
 import App from './App.jsx'
